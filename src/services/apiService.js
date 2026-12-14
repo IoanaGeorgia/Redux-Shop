@@ -1,4 +1,5 @@
-const BASE_URL = 'http://localhost:3000';
+// const BASE_URL = 'http://localhost:3000';
+const BASE_URL = 'https://redux-shop-backend.onrender.com'
 
 class ApiService {
   async request(endpoint, options = {}) {
