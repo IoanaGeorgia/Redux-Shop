@@ -134,7 +134,10 @@ button {
     }
 }
 
-
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
 
 a{
     text-decoration: none;
