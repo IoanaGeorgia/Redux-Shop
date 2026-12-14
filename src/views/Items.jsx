@@ -1,15 +1,26 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import styles from "../styles/Items.module.css";
 import { api } from "../services/apiService";
 import Loading from "../components/Loading";
 import ItemCard from "../components/ItemCard";
-import TopProductsCarousel from "../components/TopProductsCarousel";
 
+
+function useDebounce(value, delay = 300) {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const t = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(t);
+  }, [value, delay]);
+  return debounced;
+}
 
 function Items() {
   const [items, setItems] = useState([]);
   const [areItemsLoading, setLoadingItems] = useState(false);
   const [itemsError, setItemsError] = useState(false);
+
+  const [search, setSearch] = useState("");
+  const debouncedSearch = useDebounce(search, 300);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -19,7 +30,7 @@ function Items() {
       setLoadingItems(true);
 
       try {
-        const response = await api.get('/api/products/gallery', { signal: controller.signal });
+        const response = await api.get("/api/products/gallery", { signal: controller.signal });
         const computedData = response.data?.data || response.data || response;
 
         const itemsWithQuantity = computedData.map((item) => ({
@@ -29,7 +40,7 @@ function Items() {
 
         setItems(itemsWithQuantity);
       } catch (e) {
-        if (e.name !== 'AbortError') {
+        if (e.name !== "AbortError") {
           setItemsError(true);
         }
       } finally {
@@ -46,6 +57,14 @@ function Items() {
     };
   }, []);
 
+  const filteredItems = useMemo(() => {
+    const q = debouncedSearch.trim().toLowerCase();
+    if (!q) return items;
+    return items.filter((item) =>
+      (item.name || "").toLowerCase().includes(q)
+    );
+  }, [items, debouncedSearch]);
+
   const itemsContainer = "#root";
 
   return (
@@ -59,16 +78,30 @@ function Items() {
           {areItemsLoading ? (
             <Loading />
           ) : (
+            <div className={styles.preWrapper}>
+                 <input
+                type="text"
+                className={styles.searchBar}
+                placeholder="Search products by name..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
             <div className={styles.wrapper}>
-              <TopProductsCarousel />
-              {items.map((item, index) => (
-                <ItemCard
-                  key={item.id || index}
-                  item={item}
-                  index={index}
-                  scrollContainer={itemsContainer}
-                />
-              ))}
+            
+
+              {filteredItems.length === 0 ? (
+                <p className={styles.noResults}>No products match "{debouncedSearch}".</p>
+              ) : (
+                filteredItems.map((item, index) => (
+                  <ItemCard
+                    key={item.id || index}
+                    item={item}
+                    index={index}
+                    scrollContainer={itemsContainer}
+                  />
+                ))
+              )}
+            </div>
             </div>
           )}
         </>

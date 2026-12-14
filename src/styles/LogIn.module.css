@@ -155,10 +155,10 @@
 }
 
 
-.loggedInWrapper div {
+.loggedInWrapper > div {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: flex-start;
 }
 
@@ -292,15 +292,26 @@ h2{
   margin-bottom: 1.5rem;
 }
 
-.navLinks {
+.loggedInWrapper .navLinks {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 1rem;
-  margin-bottom: 2rem;
+  margin-top:auto;
 }
 
-.ordersSection {
-  padding-top: 1.5rem;
+.loggedInWrapper .navLinks a, .loggedInWrapper .navLinks button{
+  padding:5px 20px;
+  font-size:15px;
+}
+
+.navLinks div{
+  display: flex;
+  flex-direction: column;
+
+}
+
+.loggedInWrapper .ordersSection {
+  width:100%;
 }
 
 .ordersSection h3 {
@@ -309,7 +320,7 @@ h2{
 }
 
 .noOrders {
-  color: #777;
+  color: #000;
   font-style: italic;
 }
 
@@ -318,7 +329,6 @@ h2{
   flex-direction: column;
   gap: 1rem;
   padding-right: 0.5rem;
-  max-width:400px;
   width:100%;
 }
 
@@ -336,9 +346,20 @@ h2{
 .orderHeader {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   border-bottom: 1px solid #edf2f7;
   padding-bottom: 0.5rem;
+  width:100%;
+}
+
+.orderDetails{
+  display: flex;
+  flex-direction: row;
+  gap:25px;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top:1rem;
 }
 
 .orderId {
@@ -360,6 +381,7 @@ h2{
   background-color: #e2e8f0;
   color: #4a5568;
 }
+
 
 .orderStatus.pending {
   background-color: #fefcbf;
@@ -414,14 +436,14 @@ h2{
 
 .orderFooter {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   border-top: 1px solid #edf2f7;
   padding-top: 0.5rem;
   font-size: 0.95rem;
+  padding-top:15px;
 }
 
 .orderTotal {
   font-weight: 700;
-  color: #ffcf49;
 }

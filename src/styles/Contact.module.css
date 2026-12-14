@@ -112,6 +112,7 @@ textarea {
     -ms-border-radius: 30px;
     -o-border-radius: 30px;
     box-shadow: 3px 3px 0px 0px black;
+    margin:unset;
     margin-top: 2rem;
 }
 

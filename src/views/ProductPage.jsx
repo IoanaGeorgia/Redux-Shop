@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import styles from "../styles/ProductPage.module.css";
 import { api } from "../services/apiService";
-import { useDispatch, useSelector } from "react-redux"; 
-import { add, selectCartItems } from "../ItemSlice"; 
+import { useDispatch, useSelector } from "react-redux";
+import { add, selectCartItems } from "../ItemSlice";
 import Loading from "../components/Loading";
 
 function ProductPage() {
@@ -34,7 +34,7 @@ function ProductPage() {
           setSelectedOptions(computedData.variants[0].combinations);
         }
       } catch (e) {
-        if (e.name !== 'AbortError') {
+        if (e.name !== "AbortError") {
           setIsError(true);
         }
       } finally {
@@ -64,7 +64,6 @@ function ProductPage() {
     }));
   };
 
-  // Căutăm în coș produsul potrivit (atât după id cât și după variantId)
   const activeVariantId = activeVariant ? activeVariant.id : null;
   const currentCartItem = cartItems.find((item) => {
     const itemVariantId = item.variantId || null;
@@ -78,9 +77,9 @@ function ProductPage() {
       const productToAdd = {
         ...product,
         price: activeVariant ? activeVariant.price : product.price,
-        variantId: activeVariantId, 
+        variantId: activeVariantId,
         selectedOptions: { ...selectedOptions },
-        number: 1 // 👈 Setăm numărul inițial la 1 ca să evităm NaN în Redux
+        number: 1,
       };
 
       dispatch(add(productToAdd));
@@ -101,14 +100,28 @@ function ProductPage() {
             <div className={styles.wrapper}>
               <div className={styles.productWrapper}>
                 <div className={styles.imageWrapper}>
-                  <img src={product.image} alt={product.name} />
+                  <img
+                    src={activeVariant?.image || product.image}
+                    alt={product.name}
+                  />
                 </div>
+
                 <div className={styles.info}>
                   <p className={styles.title}>{product.name}</p>
 
                   <h3>
                     Price: ${activeVariant ? activeVariant.price : product.price}
                   </h3>
+
+                  {activeVariant ? (
+                    <p className={styles.stockInfo}>
+                      {activeVariant.stock > 0
+                        ? `In Stock (${activeVariant.stock} available)`
+                        : "Out of Stock"}
+                    </p>
+                  ) : (
+                    <p style={{ color: "red" }}>This combination is currently unavailable.</p>
+                  )}
 
                   {product.options?.map((option) => (
                     <div key={option.id} className={styles.optionGroup}>
@@ -130,26 +143,16 @@ function ProductPage() {
                   ))}
 
                   <div className={styles.stockButtonWrapper}>
-                    {activeVariant ? (
-                      <>
-                        <p className={styles.stockInfo}>
-                          {activeVariant.stock > 0
-                            ? `In Stock (${activeVariant.stock} available)`
-                            : "Out of Stock"}
-                        </p>
-                        <button 
-                          className={styles.addButton} 
-                          disabled={activeVariant.stock <= 0} 
-                          onClick={addToCart}
-                        >
-                          {cartCount > 0 ? `${cartCount} items added` : 'Add to Cart'}
-                        </button>
-                      </>
-                    ) : (
-                      <p style={{ color: "red" }}>This combination is currently unavailable.</p>
+                    {activeVariant && (
+                      <button
+                        className={styles.addButton}
+                        disabled={activeVariant.stock <= 0}
+                        onClick={addToCart}
+                      >
+                        {cartCount > 0 ? `${cartCount} items added` : "Add to Cart"}
+                      </button>
                     )}
                   </div>
-
                 </div>
               </div>
 

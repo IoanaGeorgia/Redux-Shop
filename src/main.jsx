@@ -14,6 +14,7 @@ import RetourPolicy from "./views/RetourPolicy";
 import PrivacyPolicy from "./views/PrivacyPolicy";
 import TermsandConditions from "./views/TermsandConditions";
 import ProductPage from "./views/ProductPage";
+import Account from "./views/Account";
 import Home from "./views/Home";
 
 
@@ -25,12 +26,13 @@ const router = createBrowserRouter([
       { path: "/items", element: <Items /> },
       { path: "/contact", element: <Contact /> },
       { path: "/logIn", element: <LogIn /> },
+      { path: "/account", element: <Account /> },
       { path: '/cart', element: <ShoppingCartPage /> },
       { path: '/retour-policy', element: <RetourPolicy /> },
       { path: '/privacy-policy', element: <PrivacyPolicy /> },
       { path: '/terms-and-conditions', element: <TermsandConditions /> },
       { path: '/products/:id', element: <ProductPage /> }
-      
+
     ],
   },
 ], {
